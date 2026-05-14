@@ -1,0 +1,8 @@
+groq
+speechrecognition
+pyttsx3
+pyautogui
+pandas
+matplotlib
+customtkinter
+pyaudio

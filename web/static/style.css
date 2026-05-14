@@ -1,0 +1,72 @@
+body {
+    margin: 0;
+    font-family: Arial;
+    background: #0b0f19;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 700px;
+}
+
+.header {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+#chatbox {
+    height: 500px;
+    overflow-y: auto;
+    background: #111827;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.You {
+    color: #00d4ff;
+    margin: 10px 0;
+}
+
+.Jarvis {
+    color: #00ff88;
+    margin: 10px 0;
+}
+
+.input-area {
+    display: flex;
+    margin-top: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    margin-left: 5px;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #2563eb;
+    color: white;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    #chatbox {
+        height: 400px;
+    }
+}

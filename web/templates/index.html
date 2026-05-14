@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Jarvis AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        🤖 JARVIS AI ASSISTANT
+    </div>
+
+    <div id="chatbox"></div>
+
+    <div class="input-area">
+
+        <input id="input" placeholder="Ask Jarvis..." />
+
+        <button onclick="sendMessage()">Send</button>
+
+        <button onclick="startVoice()">🎙️</button>
+
+    </div>
+
+</div>
+
+<script>
+
+// ---------------- CHAT ----------------
+async function sendMessage(textFromVoice=null) {
+
+    let input = document.getElementById("input");
+    let message = textFromVoice || input.value;
+
+    if (!message) return;
+
+    addMessage("You", message);
+
+    input.value = "";
+
+    // fake streaming effect
+    addMessage("Jarvis", "typing...");
+
+    let res = await fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({message})
+    });
+
+    let data = await res.json();
+
+    updateLastMessage(data.reply);
+}
+
+
+// ---------------- UI ----------------
+function addMessage(sender, text) {
+
+    let chatbox = document.getElementById("chatbox");
+
+    let div = document.createElement("div");
+
+    div.className = sender;
+    div.innerText = sender + ": " + text;
+
+    chatbox.appendChild(div);
+    chatbox.scrollTop = chatbox.scrollHeight;
+}
+
+
+function updateLastMessage(text) {
+
+    let chatbox = document.getElementById("chatbox");
+
+    chatbox.lastChild.innerText = "Jarvis: " + text;
+}
+
+
+// ---------------- VOICE INPUT ----------------
+function startVoice() {
+
+    let recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+    recognition.lang = "en-US";
+
+    recognition.start();
+
+    recognition.onresult = function(event) {
+        let text = event.results[0][0].transcript;
+        sendMessage(text);
+    };
+}
+
+</script>
+
+</body>
+</html>
